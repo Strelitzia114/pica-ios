@@ -20,7 +20,7 @@ jobs:
       - name: Unpack pica-ios.zip if present
         run: |
           if [ ! -f project.yml ] && [ -f pica-ios.zip ]; then
-            unzip -o pica-ios.zip
+            unzip -o pica-ios.zip || [ -f project.yml ]
           fi
 
       - name: Generate Xcode project
